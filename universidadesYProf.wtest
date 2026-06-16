@@ -1,0 +1,86 @@
+import universidadesYProf.*
+
+describe "Test etapa 1" {
+  
+
+  method initialize(){
+    const sanMartin = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=3500)
+    const rosario = new Universidad(provinciaAlojada="Santa Fe", honorariosRecomendados=2800)
+    const corrientes = new Universidad(provinciaAlojada="Corrientes", honorariosRecomendados=4200)
+    const hurlingham = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=8800)
+    const juana = new ProfesionalVinculado(universidadDondeEstudio = "Univ. de Rosario")
+    const melina = new ProfesionalAsociado(universidadDondeEstudio = "Univ. de Corrientes")
+    const rocio = new ProfesionalLibre(universidadDondeEstudio = "Univ. de Hurlingham", honorarios=5000, provinciasDondePuedeTrabajar=["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidadDondeEstudio = "Univ. de Rosario", honorarios=3200, provinciasDondePuedeTrabajar=["Santa Fe", "Entre Rios"])
+
+    
+  }
+  test "Una empresa que contrate a estos cuatro profesionales, y cuyos honorarios de referencia son 3500 pesos, debe tener: dos de sus profesionales estudiaron en Rosario, uno en Hurlingham, ninguno (o sea cero) en San Martín." {
+    const sanMartin = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=3500)
+    const rosario = new Universidad(provinciaAlojada="Santa Fe", honorariosRecomendados=2800)
+    const corrientes = new Universidad(provinciaAlojada="Corrientes", honorariosRecomendados=4200)
+    const hurlingham = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=8800)
+    const juana = new ProfesionalVinculado(universidadDondeEstudio = rosario)
+    const melina = new ProfesionalAsociado(universidadDondeEstudio = corrientes)
+    const rocio = new ProfesionalLibre(universidadDondeEstudio = hurlingham, honorarios=5000, provinciasDondePuedeTrabajar=["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidadDondeEstudio = rosario, honorarios=3200, provinciasDondePuedeTrabajar=["Santa Fe", "Entre Rios"])
+    const empresa1 = new Empresa(profesionales=[juana, melina, rocio, luciana], honorarioDeReferencia=3500)
+    assert.equals(empresa1.cantidadProfesionalesQueEstudiaronEn(hurlingham), 1)
+    assert.equals(empresa1.cantidadProfesionalesQueEstudiaronEn(rosario), 2)
+    assert.equals(empresa1.cantidadProfesionalesQueEstudiaronEn(sanMartin), 0)
+  }
+
+    test "como profesionales caros, solamente a Rocío. ¡OJO! el método no va a devolver a Rocío, va a devolver una colección que tiene un solo elemento, que es Rocío." {
+    const sanMartin = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=3500)
+    const rosario = new Universidad(provinciaAlojada="Santa Fe", honorariosRecomendados=2800)
+    const corrientes = new Universidad(provinciaAlojada="Corrientes", honorariosRecomendados=4200)
+    const hurlingham = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=8800)
+    const juana = new ProfesionalVinculado(universidadDondeEstudio = rosario)
+    const melina = new ProfesionalAsociado(universidadDondeEstudio = corrientes)
+    const rocio = new ProfesionalLibre(universidadDondeEstudio = hurlingham, honorarios=5000, provinciasDondePuedeTrabajar=["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidadDondeEstudio = rosario, honorarios=3200, provinciasDondePuedeTrabajar=["Santa Fe", "Entre Rios"])
+    const empresa1 = new Empresa(profesionales=[juana, melina, rocio, luciana], honorarioDeReferencia=3500)
+    assert.equals(#{rocio}, empresa1.conjuntoDeProfesionalesCaros())
+  }
+
+  test "como universidades formadoras, a las de Rosario, Corrientes y Hurlingham." {
+    const sanMartin = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=3500)
+    const rosario = new Universidad(provinciaAlojada="Santa Fe", honorariosRecomendados=2800)
+    const corrientes = new Universidad(provinciaAlojada="Corrientes", honorariosRecomendados=4200)
+    const hurlingham = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=8800)
+    const juana = new ProfesionalVinculado(universidadDondeEstudio = rosario)
+    const melina = new ProfesionalAsociado(universidadDondeEstudio = corrientes)
+    const rocio = new ProfesionalLibre(universidadDondeEstudio = hurlingham, honorarios=5000, provinciasDondePuedeTrabajar=["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidadDondeEstudio = rosario, honorarios=3200, provinciasDondePuedeTrabajar=["Santa Fe", "Entre Rios"])
+    const empresa1 = new Empresa(profesionales=[juana, melina, rocio, luciana], honorarioDeReferencia=3500)
+    assert.equals(#{rosario, hurlingham, corrientes}, empresa1.universidadesFormadoras())
+  }
+  test "como profesional más barato a Juana." {
+    const sanMartin = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=3500)
+    const rosario = new Universidad(provinciaAlojada="Santa Fe", honorariosRecomendados=2800)
+    const corrientes = new Universidad(provinciaAlojada="Corrientes", honorariosRecomendados=4200)
+    const hurlingham = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=8800)
+    const juana = new ProfesionalVinculado(universidadDondeEstudio = rosario)
+    const melina = new ProfesionalAsociado(universidadDondeEstudio = corrientes)
+    const rocio = new ProfesionalLibre(universidadDondeEstudio = hurlingham, honorarios=5000, provinciasDondePuedeTrabajar=["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidadDondeEstudio = rosario, honorarios=3200, provinciasDondePuedeTrabajar=["Santa Fe", "Entre Rios"])
+    const empresa1 = new Empresa(profesionales=[juana, melina, rocio, luciana], honorarioDeReferencia=3500)
+    assert.equals(juana, empresa1.profesionalMasBarato())
+    //assert.that(empresa1.esDeGenteAcotada())
+  }
+  test "Esta empresa es de gente acotada. Pero si le agregamos a Luciana dos provincias más (p.ej. Corrientes y Misiones)" {
+    const sanMartin = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=3500)
+    const rosario = new Universidad(provinciaAlojada="Santa Fe", honorariosRecomendados=2800)
+    const corrientes = new Universidad(provinciaAlojada="Corrientes", honorariosRecomendados=4200)
+    const hurlingham = new Universidad(provinciaAlojada="Buenos Aires", honorariosRecomendados=8800)
+    const juana = new ProfesionalVinculado(universidadDondeEstudio = rosario)
+    const melina = new ProfesionalAsociado(universidadDondeEstudio = corrientes)
+    const rocio = new ProfesionalLibre(universidadDondeEstudio = hurlingham, honorarios=5000, provinciasDondePuedeTrabajar=["Santa Fe", "Cordoba", "Buenos Aires"])
+    const luciana = new ProfesionalLibre(universidadDondeEstudio = rosario, honorarios=3200, provinciasDondePuedeTrabajar=["Santa Fe", "Entre Rios", "Corrientes", "Misiones"])
+    const empresa1 = new Empresa(profesionales=[juana, melina, rocio, luciana], honorarioDeReferencia=3500)
+    //assert.that(empresa1.esDeGenteAcotada()) era previo al cambio
+    assert.notThat(empresa1.esDeGenteAcotada()) 
+  }
+
+
+}
